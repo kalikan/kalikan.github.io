@@ -11,8 +11,8 @@
  *   https://github.com/vb/lazyframe
  */
 class LiteYTEmbed extends HTMLElement {
-/** https://github.com/paulirish/lite-youtube-embed/tree/main/src **/
     connectedCallback() {
+/** https://github.com/paulirish/lite-youtube-embed/tree/main/src **/
         new IntersectionObserver((entries, observer) => {
             if (!entries.some(e => e.isIntersecting)) return;
             observer.disconnect();
