@@ -11,7 +11,7 @@
  *   https://github.com/vb/lazyframe
  */
 class LiteYTEmbed extends HTMLElement {
-/** **/
+/** https://github.com/paulirish/lite-youtube-embed/tree/main/src **/
     connectedCallback() {
         new IntersectionObserver((entries, observer) => {
             if (!entries.some(e => e.isIntersecting)) return;
@@ -20,7 +20,7 @@ class LiteYTEmbed extends HTMLElement {
         }, { rootMargin: '300px' }).observe(this);
     }
     init() {
-/** **/
+/** 遅延読み込み 20261225 **/
         this.videoId = this.getAttribute('videoid');
 
         let playBtnEl = this.querySelector('.lyt-playbtn,.lty-playbtn');
