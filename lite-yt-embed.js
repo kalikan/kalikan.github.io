@@ -13,6 +13,13 @@
 class LiteYTEmbed extends HTMLElement {
 /** https://github.com/paulirish/lite-youtube-embed/tree/main/src **/
     connectedCallback() {
+        new IntersectionObserver((entries, observer) => {
+            if (!entries.some(e => e.isIntersecting)) return;
+            observer.disconnect();
+            this.init();
+        }, { rootMargin: '300px' }).observe(this);
+    }
+    init() {
 /** 遅延読み込み 20261225 **/
         this.videoId = this.getAttribute('videoid');
 
