@@ -11,7 +11,16 @@
  *   https://github.com/vb/lazyframe
  */
 class LiteYTEmbed extends HTMLElement {
+/** **/
     connectedCallback() {
+        new IntersectionObserver((entries, observer) => {
+            if (!entries.some(e => e.isIntersecting)) return;
+            observer.disconnect();
+            this.init();
+        }, { rootMargin: '300px' }).observe(this);
+    }
+    init() {
+/** **/
         this.videoId = this.getAttribute('videoid');
 
         let playBtnEl = this.querySelector('.lyt-playbtn,.lty-playbtn');
